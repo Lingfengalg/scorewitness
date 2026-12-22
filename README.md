@@ -2,7 +2,9 @@
 
 **Two wrong answers are a grade. No answers are not.**
 
-[Open the interactive trace lab](https://lingfengalg.github.io/scorewitness/) · [Seven Sentry traces](captures/traces.jpg) · [Benchmark rows](benchmark.csv)
+[Watch the agent run (35s)](https://lingfengalg.github.io/scorewitness/run.mp4) · [Interactive trace lab](https://lingfengalg.github.io/scorewitness/) · [Seven Sentry traces](captures/traces.jpg) · [Benchmark rows](benchmark.csv)
+
+The silent video displays a fresh stream of five synthetic agent requests as they ran, with local Sentry SDK timings. At 0:07 the short protocol drops a zero. At 0:21 the receipt-first agent avoids inference. At 0:28 the same gate preserves a real 0/2. The recording, the seven Sentry Cloud traces, and the paired benchmarks are separate runs; their times and IDs differ.
 
 A small, independent experiment for the Sentry Agent Tracing Challenge. Inspired by StudyOS, not a release of its private codebase. No installation, account or personal records required.
 
