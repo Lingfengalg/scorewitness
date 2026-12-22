@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ScoreWitness — The grade that disappeared</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#same"><span class="sign" aria-hidden="true">✓</span>ScoreWitness</a>
+<span class="by">A StudyOS experiment</span><a class="push" href="#cost">Audit the savings ↓</a><a href="https://github.com/Lingfengalg/scorewitness">Source ↗</a></div></header>
+<main class="wrap">
+<nav aria-label="Experiments"><a href="#same">One note, three verdicts</a><a href="#zero">The missing zero</a><a href="#gate">Skip the model</a></nav>
+<h1 id="title"></h1><p class="intro" id="intro"></p>
+<div class="stage">
+<section class="sheet" aria-label="Synthetic evidence">
+  <div class="kicker"><span>Synthetic marking sheet</span><span id="case"></span></div>
+  <blockquote id="note"></blockquote>
+  <div class="controls" id="presets" role="group" aria-label="Compare traces"></div>
+  <div class="row receipt"><div><div class="cap">First-attempt receipt</div><div id="marks"></div></div><strong id="sum"></strong></div>
+  <div class="row decision"><span id="stamp"></span><div id="why" aria-live="polite"></div></div>
+  <p id="hint"></p>
+</section>
+<section class="trace" aria-label="Sentry evidence">
+  <div class="kicker"><span id="which"></span><span id="traceid"></span></div>
+  <div id="details" aria-live="polite"></div>
+  <div class="row bottom"><button id="capture">Open Sentry screenshot ↗</button><button id="next"></button></div>
+</section>
+</div>
+<p class="caption">The receipt check runs here. Model calls are replays from an RTX 4090 D. No login, live inference, analytics or data entry. <a href="captures/traces.jpg" target="_blank" rel="noopener">All 7 cloud traces ↗</a></p>
+<section id="cost">
+<div class="cap">Offline benchmark &nbsp; / &nbsp; filter the paired requests</div>
+<h2>Where did the 2,870 tokens go?</h2>
+<div class="controls" id="filters" role="group" aria-label="Benchmark subset"></div>
+<div id="insight" aria-live="polite"></div>
+<div id="metrics"></div><p id="scope"></p>
+<details><summary>Method, caveats and downloadable evidence</summary>
+<p>Two passes per case, alternating which protocol runs first. Warm-ups are excluded. “Verified” counts extractions that agree exactly with complete per-question receipts, including 0 correct. The verifier checks the record, not the answer key. Some conflicts were planted. The results are not a real-world hallucination rate.</p>
+<p>Round 2 compares two formats on 32 scenarios. Round 3 keeps the JSON prompt fixed and moves the receipt check ahead of inference on 40 scenarios. The seven cloud traces above are a separate run. No prompts, student records or scores were sent to Sentry. The translated notes and reconstructed marks here come from synthetic fixtures, not from Sentry.</p>
+<p><a href="benchmark.csv" download>Download 368 measured rows ↓</a> · <a href="captures/tokens.jpg" target="_blank" rel="noopener">See token accounting ↗</a></p></details>
+</section>
+<footer>ScoreWitness · Sentry Agent Tracing Challenge &nbsp; / &nbsp; Synthetic replay · AI-assisted development</footer>
+</main>
+<dialog id="viewer" aria-labelledby="ctitle"><div class="row"><strong id="ctitle"></strong><button id="close">Close ×</button></div><img id="image" alt="Original Sentry trace view showing the selected ScoreWitness run and verdict"></dialog>
+<noscript>JavaScript is needed for the interactive check. <a href="captures/traces.jpg">View the original Sentry trace list</a>.</noscript>
+<script src="evidence.js"></script><script src="app.js"></script>
+</body></html>
